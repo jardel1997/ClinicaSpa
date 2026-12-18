@@ -29,7 +29,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;back
 body{background:var(--ink);color:#f5f7f9;font-family:"Kanit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block}
-main{position:relative;overflow-x:clip;background-color:var(--ink);background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat}
+main{position:relative;overflow-x:clip;background-color:var(--ink);background-size:cover;background-position:center;background-attachment:scroll;background-repeat:no-repeat}
 .bgfix{position:fixed;inset:0;z-index:0;background-color:#0C0C0C;background-size:cover;background-position:center top;background-repeat:no-repeat;pointer-events:none}
 .veil{position:fixed;inset:0;z-index:0;background:rgba(12,12,12,.35);pointer-events:none}
 .wrap{position:relative;z-index:1}
@@ -192,7 +192,7 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(215,226,234,.1);bac
 @media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}}
 .js-gsap .fade{transition:none;opacity:1;transform:none}
 .js-gsap .gg img:hover{transform:none}
-#bgfix{will-change:transform}
+#bgfix{will-change:auto;transform:none!important}
 /* tema claro: branco escurecido */
 :root{color-scheme:light;--ink:#F1EEE9;--ice:#2A2623;--mu:rgba(42,38,35,.72);--ln:rgba(42,38,35,.2)}
 body{color:#2A2623}
@@ -394,6 +394,60 @@ footer{background:rgba(241,238,233,.78)}
 .faql details.more .mc{display:none}.faql details.more[open] .mo{display:none}.faql details.more[open] .mc{display:inline}
 .faql details.more>.faql{margin-top:0}
 @media(min-width:768px){.faq{padding:6rem 2.5rem}.faql summary{font-size:1.1rem;padding:1.2rem 1.5rem}.faql details p{padding:0 1.5rem 1.3rem}}
+
+/* Ajustes mobile: fundo estavel e leitura confortavel */
+@media(max-width:767px){
+html{scroll-behavior:auto}
+.bgfix{position:fixed;inset:0;background-attachment:scroll;background-position:center top;background-size:cover;transform:none!important;will-change:auto}
+.veil{position:fixed}
+.hero{min-height:100svh;min-height:100dvh}
+.hero .hc{transform:none;padding:2rem 1.15rem 3rem;justify-content:center;gap:.35rem}
+.hc h1{font-size:clamp(2.35rem,10vw,4.25rem);line-height:1.02;max-width:14ch;margin-inline:auto}
+.hc p{font-size:clamp(1.05rem,4.3vw,1.3rem);line-height:1.5;max-width:28rem;margin-top:1.15rem;padding-inline:.35rem}
+.hc .row{width:100%;gap:1.1rem;margin-top:1.65rem}
+.hc .row .lnk{font-size:.9rem;letter-spacing:.12em}
+.hc .row .btn{font-size:.85rem;padding:1rem 1.5rem;min-height:3.25rem}
+.about{min-height:auto;padding:5rem 1.15rem}
+.about .in{gap:3rem}.about .tx{gap:2rem}
+#at{font-size:clamp(1.1rem,4.3vw,1.3rem);line-height:1.75}
+.em{padding:3.5rem 1rem 2.5rem}.emc{border-radius:26px}
+.emt{padding:1.6rem 1.25rem 2rem}
+.emt .ey{font-size:.82rem;letter-spacing:.16em;line-height:1.5}
+.emt h2{font-size:clamp(2.8rem,12vw,4.3rem)}
+.emt .ld{font-size:1.12rem;line-height:1.7}.emt .pp{font-size:1.02rem;line-height:1.75}
+.tl{padding-left:1.2rem;gap:1.25rem}.tl b{font-size:1.02rem}.tl span{font-size:1rem;line-height:1.7}
+.svc{padding:4rem 1.15rem;border-radius:28px 28px 0 0}
+.svc h2,.exp>h2,.bk h2{font-size:clamp(2.15rem,9vw,3.4rem);line-height:1.08}
+.svc .sub,.bk .sub,.dep .sub{font-size:1.05rem;line-height:1.7}
+.svc li{gap:1rem;padding:1.5rem 0}.svc .n{font-size:clamp(2.6rem,11vw,4rem)}
+.svc h3{font-size:1.12rem;line-height:1.35}.svc li p{font-size:1rem;line-height:1.7}
+.exp{padding:4rem 1rem 5rem}
+.sk{top:1rem;height:calc(100svh - 2rem);height:calc(100dvh - 2rem)}
+.card{border-radius:24px;padding:1rem}
+.ch .num{font-size:2.6rem}.ch small{font-size:.72rem}.ch h3{font-size:1.05rem}
+.card>p{font-size:.98rem;line-height:1.65}.ph{gap:.5rem}.ph .a{gap:.5rem}
+.gal{padding:1rem 1rem 4.5rem}
+.gal h2,.dep h2{font-size:clamp(2.4rem,10vw,3.8rem);line-height:1.08}
+.gg img{height:clamp(240px,72vw,360px)}
+.dep{padding:1rem 1rem 4.5rem}.dsh{height:230px}
+.bk{padding:4.5rem 1rem}.fm{padding:1.15rem;border-radius:24px}
+label span{font-size:.86rem;letter-spacing:.12em}
+input,select,textarea{font-size:1rem;min-height:3.2rem;padding:.95rem 1.1rem}
+textarea{min-height:7rem}form .btn{font-size:.9rem;min-height:3.35rem}
+footer{padding:1.75rem 1rem}.fi p{font-size:.82rem;letter-spacing:.2em;line-height:1.6}
+.hrs div{font-size:1rem}.faqs{font-size:1.02rem;line-height:1.7}
+.faql summary{font-size:1.03rem;line-height:1.5;padding:1.1rem}
+.faql details p{font-size:1rem;line-height:1.75}
+}
+@media(max-width:380px){
+.hc h1{font-size:2.25rem}
+.hc .row .btn{white-space:normal;max-width:100%;text-align:center}
+.card{padding:.8rem}.ch h3{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "DaySpa", "@id": "#clinica", "name": "Clínica Spa Viessence", "alternateName": ["Viessence", "Viessence Clínica Spa"], "description": "Clínica spa de massagem e bem-estar com massagem relaxante, terapêutica, sensorial, aromaterapia, pedras quentes, drenagem linfática e experiências personalizadas, em ambiente reservado.", "telephone": "+55 11 95452-4432", "knowsLanguage": "pt-BR", "sameAs": ["https://www.instagram.com/spaviessence_emilysoares", "https://www.facebook.com/share/169AQAQPNPt/"], "founder": {"@type": "Person", "name": "Emily Soares", "jobTitle": "Massoterapeuta integrativa e sensorial, fundadora"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Massagens e experiências", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem Relaxante"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem Terapêutica"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem Sensorial"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aromaterapia"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem com Pedras Quentes"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drenagem Linfática"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem Modeladora"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Shiatsu"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reflexologia Podal"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem para Casais"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Experiências Personalizadas"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nuru"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem Tântrica"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massagem de Quatro Mãos"}}]}, "keywords": "clínica de massagem, massagem perto de mim, massagem relaxante perto de mim, spa perto de mim, massagem terapêutica, massagem para casais, drenagem linfática, massagem modeladora, shiatsu, reflexologia podal, pedras quentes, aromaterapia, massagem sensorial, massoterapeuta", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday"], "opens": "08:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "07:00", "closes": "15:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "14:00"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Onde encontrar uma clínica de massagem perto de mim?", "acceptedAnswer": {"@type": "Answer", "text": "A Clínica Spa Viessence é uma clínica de massagem e spa de bem-estar com atendimento em ambiente reservado. Para confirmar o endereço, a localização e se a clínica fica perto de você, chame a equipe no WhatsApp (11) 95452-4432."}}, {"@type": "Question", "name": "Quais tipos de massagem a Viessence oferece?", "acceptedAnswer": {"@type": "Answer", "text": "A clínica oferece massagem relaxante, terapêutica, sensorial, aromaterapia, pedras quentes, drenagem linfática, massagem modeladora, shiatsu, reflexologia podal, massagem para casais e experiências personalizadas. Também há Nuru, massagem tântrica e massagem de quatro mãos."}}, {"@type": "Question", "name": "Como agendar uma massagem na Viessence?", "acceptedAnswer": {"@type": "Answer", "text": "O agendamento é feito pelo WhatsApp. Toque em Falar no WhatsApp ou preencha o formulário do site com a experiência, a data e o horário. A mensagem já segue pronta para a equipe, que confirma a disponibilidade."}}, {"@type": "Question", "name": "Quanto custa uma sessão de massagem?", "acceptedAnswer": {"@type": "Answer", "text": "Os valores variam conforme a massagem ou experiência escolhida e são informados pela equipe. Chame a Viessence no WhatsApp, diga qual atendimento deseja e receba valores e horários disponíveis."}}, {"@type": "Question", "name": "O atendimento é reservado e com privacidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A Viessence trabalha com ambientes reservados e profissionais experientes, e as experiências são conduzidas com discrição e total privacidade."}}, {"@type": "Question", "name": "Quem é Emily Soares e quem faz as massagens?", "acceptedAnswer": {"@type": "Answer", "text": "Emily Soares é fundadora da Clínica Spa Viessence, empresária, mentora de empresários e massoterapeuta integrativa e sensorial, com 15 anos de experiência em massoterapia e bem-estar. Os atendimentos são conduzidos por profissionais experientes."}}, {"@type": "Question", "name": "Procuro massagem relaxante perto de mim: a Viessence atende?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A massagem relaxante usa movimentos suaves e ritmados para aliviar a tensão do dia e deixar o corpo leve. Fale com a equipe pelo WhatsApp para agendar."}}, {"@type": "Question", "name": "Qual a diferença entre massagem relaxante e terapêutica?", "acceptedAnswer": {"@type": "Answer", "text": "A relaxante busca leveza e descanso com toques suaves. A terapêutica aplica técnicas com precisão sobre pontos de tensão muscular, buscando alívio profundo. Na dúvida, a equipe indica a melhor opção para o seu caso."}}, {"@type": "Question", "name": "Tem massagem para aliviar estresse e tensão muscular?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. A massagem terapêutica trabalha pontos de tensão muscular e a relaxante ajuda a desacelerar após dias corridos, com orientação de uma massoterapeuta experiente."}}, {"@type": "Question", "name": "Vocês fazem drenagem linfática e massagem modeladora?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A drenagem linfática usa movimentos leves e contínuos que estimulam a circulação e ajudam a reduzir a retenção de líquidos, e a massagem modeladora completa o cuidado corporal."}}, {"@type": "Question", "name": "Onde fazer massagem para casal em um spa reservado?", "acceptedAnswer": {"@type": "Answer", "text": "A Viessence oferece massagem para casais em ambiente reservado, uma sessão compartilhada para viver juntos um momento de calma, conexão e cuidado."}}, {"@type": "Question", "name": "A clínica faz pedras quentes, aromaterapia, shiatsu e reflexologia?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Pedras quentes e aromaterapia combinam calor, aromas e toque para relaxamento profundo. O shiatsu e a reflexologia podal completam o cardápio de massagens da clínica."}}, {"@type": "Question", "name": "Onde fazer massagem sensorial, tântrica ou Nuru com privacidade?", "acceptedAnswer": {"@type": "Answer", "text": "A Viessence conduz massagem sensorial, tântrica, Nuru e de quatro mãos em ambientes reservados, com discrição e total privacidade. A Nuru usa géis de textura sedosa e deslizes contínuos para um relaxamento profundo. Os detalhes são passados pela equipe no WhatsApp."}}]}]}</script>
 </head>
@@ -689,7 +743,6 @@ mm.add("(prefers-reduced-motion: no-preference)",function(){
   var fades=gsap.utils.toArray(".fade");
   fades.forEach(function(el){var xv=el.style.getPropertyValue("--x"),yv=el.style.getPropertyValue("--y");gsap.set(el,{autoAlpha:0,x:xv===""?0:parseFloat(xv),y:yv===""?30:parseFloat(yv)})});
   ScrollTrigger.batch(fades,{start:"top 92%",once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,x:0,y:0,duration:.9,ease:"power3.out",stagger:.1,overwrite:true})}});
-  gsap.fromTo("#bgfix",{scale:1.12,yPercent:0},{scale:1.08,yPercent:-3,ease:"none",scrollTrigger:{trigger:"#main",start:"top top",end:"bottom bottom",scrub:true}});
   gsap.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.2}});
   gsap.fromTo("#r1",{x:0},{x:-500,ease:"none",scrollTrigger:{trigger:"#mq",start:"top bottom",end:"bottom top",scrub:.8}});
   gsap.fromTo("#r2",{x:-500},{x:0,ease:"none",scrollTrigger:{trigger:"#mq",start:"top bottom",end:"bottom top",scrub:.8}});
