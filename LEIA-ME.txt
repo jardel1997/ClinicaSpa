@@ -1,0 +1,11 @@
+Clínica Spa Viessence - pacote para Cloudflare Pages
+
+Como subir:
+1. Painel da Cloudflare > Workers & Pages > Create > Pages > Upload assets.
+2. Envie esta pasta inteira (index.html, img/, _headers, robots.txt).
+3. Depois de publicar, conecte o domínio em Custom domains.
+
+Observações:
+- index.html é leve (cerca de 97 KB); as fotos ficam em img/ e carregam sob demanda.
+- _headers deixa as fotos em cache por 1 ano; o index.html sempre se atualiza.
+- Ao trocar uma foto, use um nome de arquivo novo (ex.: nuru-2.webp) para o cache não segurar a antiga.
