@@ -809,5 +809,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList
 .hero .lg.hl::after{-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:top center;mask-position:top center}
 
 
-/* desloca somente a logomarca do hero para a esquerda no celular */
-@media(max-width:767px){.hero .hc .hh{transform:translateX(-25vw)}}
+
+
+/* correção direta da posição da imagem da logomarca no celular */
+@media(max-width:767px){.hero .hc .lg.hl{position:relative;left:-26vw;transform:none}}
