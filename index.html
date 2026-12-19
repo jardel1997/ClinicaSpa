@@ -807,3 +807,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList
 .hero .hc h1{display:flex;justify-content:center;align-items:center}
 .hero .lg.hl{aspect-ratio:1000/550;background-size:100% auto;background-position:top center}
 .hero .lg.hl::after{-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:top center;mask-position:top center}
+
+
+/* desloca somente a logomarca do hero para a esquerda no celular */
+@media(max-width:767px){.hero .hc .hh{transform:translateX(-25vw)}}
