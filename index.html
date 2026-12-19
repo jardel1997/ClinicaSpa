@@ -536,7 +536,7 @@ body{isolation:isolate}
   <a class="l" style="--i:4" href="#galeria">Galeria</a>
   <a class="l" style="--i:5" href="#depoimentos">Depoimentos</a>
   <a class="l" style="--i:6" href="#agendamento">Agendar</a>
-  <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Gostaria de conhecer melhor seu trabalho e saber mais sobre as experiências e os horários disponíveis." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+  <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento. Você poderia me informar os horários disponíveis?" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
   <p class="mnt">Seu momento de relaxamento começa aqui</p>
 </div>
 <main id="main">
@@ -571,7 +571,7 @@ body{isolation:isolate}
       </ol>
       <div class="sg">
         <img class="sgo" data-img="oil-card" alt="Óleo dourado para massagem com rosa vermelha e velas" loading="lazy">
-        <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Tenho interesse em conhecer melhor seu trabalho. Você poderia me contar um pouco mais sobre as experiências e os horários disponíveis?" target="_blank" rel="noopener noreferrer">Conversar com a Emily</a>
+        <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento. Você poderia me ajudar?" target="_blank" rel="noopener noreferrer">Conversar com a Emily</a>
       </div>
     </div>
   </div>
@@ -587,7 +587,7 @@ body{isolation:isolate}
     <p class="fade" style="--y:20px;--d:.35s">Seu momento de relaxamento começa aqui</p>
     <div class="row fade" style="--y:20px;--d:.5s">
       <a class="lnk" href="#experiencias">Conhecer massagens</a>
-      <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Gostaria de conhecer melhor seu trabalho e saber mais sobre as experiências disponíveis para agendamento." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      <a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento. Poderia me passar as informações, por favor?" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -604,7 +604,7 @@ body{isolation:isolate}
       <h2 class="h2 hh fade" style="--y:40px"><span class="lg ab" role="img" aria-label="Viessence"></span><span class="sr">A clínica</span></h2>
       <p id="at"></p>
     </div>
-    <div class="fade" style="--y:20px"><a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Gostaria de conhecer melhor seu trabalho e saber mais sobre as experiências disponíveis para agendamento." target="_blank" rel="noopener noreferrer">Consultar disponibilidade</a></div>
+    <div class="fade" style="--y:20px"><a class="btn wa" data-msg="😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento. Poderia me passar as informações, por favor?" target="_blank" rel="noopener noreferrer">Consultar disponibilidade</a></div>
   </div>
 </section>
 
@@ -739,7 +739,7 @@ function svDraw(){
   $("#svf").innerHTML=SVF.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]===svCur)+'">'+f[1]+'</button>'}).join("");
   $("#svl").innerHTML=SV.map(function(s,i){
     var t=SVT[i];if(svCur!=="todas"&&t.indexOf(svCur)<0&&t.indexOf("*")<0)return"";
-    var msg=waLink("😊 Olá, Emily! Tudo bem? Gostaria de conhecer melhor seu trabalho e saber mais sobre a "+s[1]+".");
+    var msg=waLink("😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento de "+s[1]+".");
     return '<li class="sv"><button type="button" class="sh" aria-expanded="false"><span class="n">'+s[0]+'</span><span class="t">'+s[1]+'</span><span class="pl" aria-hidden="true">+</span></button><div class="sb"><div><p>'+s[2]+'</p><a class="btn o" href="'+msg+'" target="_blank" rel="noopener noreferrer">Agendar</a></div></div></li>'
   }).join("");
   svRf();
@@ -761,7 +761,7 @@ var EX=[
 {n:"03",name:"Massagem de Quatro Mãos",cat:"Experiência exclusiva",d:"Duas profissionais atuando em perfeita sincronia, criando uma sensação envolvente de relaxamento simultâneo. A experiência mais exclusiva da casa.",c1:["four-hands","hands"],c2:"towels"}];
 var stack=$("#stack");
 stack.innerHTML=EX.map(function(e,i){
-  var msg=waLink("😊 Olá, Emily! Tudo bem? Tenho interesse em conhecer melhor seu trabalho e gostaria de saber mais sobre a experiência "+e.name+".");
+  var msg=waLink("😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento para a experiência "+e.name+".");
   return '<div class="sk" style="z-index:'+((i+1)*10)+'"><div class="card" data-i="'+i+'"><div class="ch"><div class="l"><span class="num">'+e.n+'</span><div><small>'+e.cat+'</small><h3>'+e.name+'</h3></div></div><a class="btn o" href="'+msg+'" target="_blank" rel="noopener noreferrer">Agendar</a></div><p>'+e.d+'</p><div class="ph"><div class="a"><img data-img="'+e.c1[0]+'" alt="'+e.name+' na Clínica Spa Viessence" loading="lazy"><img data-img="'+e.c1[1]+'" alt="Técnica profissional aplicada na experiência '+e.name+'" loading="lazy"></div><div class="b"><img data-img="'+e.c2+'" alt="Cliente recebendo a experiência '+e.name+'" loading="lazy"></div></div></div></div>';
 }).join("");
 var cards=[].slice.call(document.querySelectorAll(".card"));
@@ -780,7 +780,7 @@ $("#f-s").innerHTML=SL.map(function(s){return '<option>'+s+'</option>'}).join(""
 $("#bf").addEventListener("submit",function(e){
   e.preventDefault();
   var v=function(id){return $(id).value};
-  var m=["😊 Olá, Emily! Tudo bem? Gostaria de conhecer melhor seu trabalho e solicitar informações para agendar uma experiência.","Experiência: "+v("#f-s"),
+  var m=["😊 Olá, Emily! Tudo bem? Vim pelo site e gostaria de fazer um agendamento. A experiência que tenho interesse é:","Experiência: "+v("#f-s"),
     v("#f-d")&&"Data: "+v("#f-d"),v("#f-t")&&"Horário: "+v("#f-t"),v("#f-n")&&"Nome: "+v("#f-n"),v("#f-p")&&"Telefone: "+v("#f-p"),v("#f-o")&&"Observação: "+v("#f-o")].filter(Boolean).join("\n");
   window.open(waLink(m),"_blank","noopener,noreferrer");
 });
