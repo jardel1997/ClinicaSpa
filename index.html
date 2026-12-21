@@ -979,12 +979,10 @@ if(!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
 if(window.Lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   var lenis = new Lenis({
-    lerp:0.075,
+    lerp:0.09,
     smoothWheel:true,
-    syncTouch:true,
-    wheelMultiplier:0.55,
-    touchMultiplier:0.72,
-    syncTouchLerp:0.075
+    syncTouch:false,
+    wheelMultiplier:0.60
   });
   lenis.on("scroll",ScrollTrigger.update);
   gsap.ticker.add(function(time){lenis.raf(time*1000)});
