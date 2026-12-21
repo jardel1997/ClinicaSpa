@@ -904,8 +904,10 @@ $("#f-s").innerHTML=SL.map(function(s){return '<option>'+s+'</option>'}).join(""
 $("#bf").addEventListener("submit",function(e){
   e.preventDefault();
   var v=function(id){return $(id).value};
-  var m=["😊 Olá, Emily! Vim pelo site da Clínica Spa Viessence e gostaria de solicitar um agendamento.","Experiência: "+v("#f-s"),
-    v("#f-d")&&"Data: "+v("#f-d"),v("#f-t")&&"Horário: "+v("#f-t"),v("#f-n")&&"Nome: "+v("#f-n"),v("#f-p")&&"Telefone: "+v("#f-p")].filter(Boolean).join("\n");
+  var servico=v("#f-s"), nome=v("#f-n");
+  var saudacao="😊 Olá, Emily! Tudo bem?"+(nome?" Meu nome é "+nome+".":"")+" Vim pelo site da Clínica Spa Viessence e gostaria de agendar "+servico+".";
+  var m=[saudacao,"Serviço escolhido: "+servico,
+    v("#f-d")&&"Data desejada: "+v("#f-d"),v("#f-t")&&"Horário desejado: "+v("#f-t"),nome&&"Nome: "+nome,v("#f-p")&&"Telefone: "+v("#f-p")].filter(Boolean).join("\n");
   window.open(waLink(m),"_blank","noopener,noreferrer");
 });
 
