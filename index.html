@@ -503,8 +503,8 @@ body{isolation:isolate}
 .svc ul{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;align-items:start}
 @media(min-width:760px){.svc ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.25rem}}
 /* desktop: manter a seção de massagens no mesmo formato compacto do mobile */
-@media(min-width:1024px){
-  #massagens{padding:6rem clamp(2.5rem,6vw,6rem)}
+@media(min-width:760px){
+  #massagens{padding:6rem clamp(2rem,5vw,6rem)}
   #massagens ul{width:100%;max-width:72rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}
   #massagens li.sv{padding:0;border:1px solid var(--ln);border-radius:20px;background:rgba(255,255,255,.28)}
   #massagens .sh{min-height:3.8rem;padding:1rem 1.2rem;gap:.9rem}
