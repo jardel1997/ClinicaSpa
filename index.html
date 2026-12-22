@@ -684,6 +684,18 @@ html,*,*::before,*::after{scroll-behavior:auto!important;transition:none!importa
   animation:none!important;
   transition:none!important;
 }
+/* Depoimentos: carrossel horizontal infinito, independente das animações de entrada */
+#depoimentos .dc .dt{
+  display:flex!important;
+  width:max-content!important;
+  animation:dsl 55s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:transform;
+}
+#depoimentos .dc .dt.rev{
+  animation:dsl 65s linear infinite reverse!important;
+}
+#depoimentos .dc:hover .dt{animation-play-state:running!important}
 .gg img:hover,.btn:hover,.so a:hover{transform:none!important}
 
 
