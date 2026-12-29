@@ -30,6 +30,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/emily-vermelha-escuro.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/logo-viessence.webp">
+<link rel="preload" as="image" href="img/intro-emily-vermelha-escuro.webp">
+<link rel="preload" as="image" href="img/intro-room.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-lounge.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-reception.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-oils.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-stones.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-towels.webp" fetchpriority="low">
+<link rel="preload" as="image" href="img/intro-hands.webp" fetchpriority="low">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ice:#D7E2EA;--ink:#0C0C0C}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--ink)}
@@ -885,6 +893,22 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
   .btn:hover,.btn:active,.chips button:active,.mb:active,.epb:active,.so a:hover,.so a:active,.mn a.l:active,.gg img:hover{transform:none}
 }
 </style>
+<style id="fluidez">
+/* fluidez no celular: menos custo de pintura por frame, mesmo visual */
+@media(max-width:1024px){
+  #bgfix{filter:none!important}
+  .vcard{box-shadow:0 10px 24px rgba(0,0,0,.5);will-change:transform}
+  #vintro .lg,.hero .lg.hl,.lg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
+  .svc h2.h2,.exp>h2.hh,.gal h2.hh,.dep h2.hh{filter:none}
+  #mq img,.about .fl img{box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .gcs .gcr img{box-shadow:0 10px 24px -18px rgba(0,0,0,.7)}
+  .card,.gal .gg,.fm,.epg .emc.e2{box-shadow:0 16px 36px -24px rgba(0,0,0,.75)}
+  .mq .r,.gcs .gcr .r{will-change:auto}
+  .about h2,.svc h2,.exp>h2,.gal h2,.dep h2,.bk h2{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+  .dep,.epg,.faq{content-visibility:auto;contain-intrinsic-size:auto 800px}
+}
+#depoimentos .dc.pausado .dt{will-change:auto}
+</style>
 </head>
 <body>
 <div id="vintro" role="dialog" aria-modal="true" tabindex="0" aria-label="Abertura do site da Clínica Spa Viessence. O cacho de fotos gira 360 graus sozinho e entra no site; pressione Enter para entrar antes.">
@@ -1075,7 +1099,7 @@ document.querySelectorAll(".wa").forEach(function(a){a.href=waLink(a.dataset.msg
 
 // marquee
 var R1=["oils","gal-stones","lounge","gal-woman","towels","n-foot-bath","corridor","gal-head-wide","stones","oil-card","hands"],R2=["reception","oil-card","tantric","n-candle","room","gal-stones-wide","nuru","n-candle-leg","four-hands","n-bamboo"];
-function fillRow(el,items){var h="";for(var k=0;k<3;k++)items.forEach(function(n){h+='<img data-img="'+n+'" alt="" loading="lazy">'});el.innerHTML=h}
+function fillRow(el,items){var h="";for(var k=0;k<2;k++)items.forEach(function(n){h+='<img data-img="'+n+'" alt="" loading="lazy">'});el.innerHTML=h}
 fillRow($("#r1"),R1);fillRow($("#r2"),R2);
 
 // about animated text
@@ -1178,21 +1202,23 @@ document.querySelectorAll(".fade").forEach(function(el){io.observe(el)});
 // scroll effects
 var mq=$("#mq"),r1=$("#r1"),r2=$("#r2"),tick=false;
 function clamp(x){return Math.max(0,Math.min(1,x))}
-var lastP=-1,lastSp=-1;
+var lastP=-1,lastSp=-1,geo=null;
+function medirGeo(){var sy=window.scrollY,b=at.getBoundingClientRect(),sb=stack.getBoundingClientRect();
+  geo={mqTop:mq.offsetTop,mqH:mq.offsetHeight,atTop:b.top+sy,atH:b.height,stTop:sb.top+sy,stH:sb.height}}
 function upd(){
   tick=false;var vh=window.innerHeight,sy=window.scrollY;
-  // ler toda a geometria antes de escrever estilo (evita reflow forcado)
-  var mqTop=mq.offsetTop,b=at.getBoundingClientRect(),sb=stack.getBoundingClientRect();
-  var off=(sy-mqTop+vh)*0.3-200;
-  r1.style.transform="translateX("+off+"px)";r2.style.transform="translateX("+(-off)+"px)";
+  if(!geo)medirGeo();
+  if(sy+vh>geo.mqTop-100&&sy<geo.mqTop+geo.mqH+100){
+    var off=(sy-geo.mqTop+vh)*0.3-200;
+    r1.style.transform="translate3d("+off+"px,0,0)";r2.style.transform="translate3d("+(-off)+"px,0,0)";}
   // animated text
-  var top=b.top+sy,h=b.height;
+  var top=geo.atTop,h=geo.atH;
   var start=top-vh*0.8,end=top+h-vh*0.2,p=clamp((sy-start)/(end-start));
-  if(p!==lastP){lastP=p;
+  if(p!==lastP&&(p>0&&p<1||lastP>0&&lastP<1)){lastP=p;
     for(var i=0;i<chars.length;i++){var o=clamp((p-i/total)/(1/total));chars[i].style.opacity=0.2+0.8*o}}
   // stack cards
-  var st=sb.top+sy,sp=clamp((sy-st)/(sb.height-vh)),n=cards.length;
-  if(sp!==lastSp){lastSp=sp;
+  var st=geo.stTop,sp=clamp((sy-st)/(geo.stH-vh)),n=cards.length;
+  if(sp!==lastSp&&(sp>0&&sp<1||lastSp>0&&lastSp<1)){lastSp=sp;
     cards.forEach(function(c,i){
       var cs=i/n,ce=(i+1)/n,last=i===n-1,t=clamp((sp-cs)/(ce-cs));
       var sc=last?1:1-(1-(0.94-i*0.015))*t,y=last?0:-24*t;
@@ -1201,8 +1227,10 @@ function upd(){
     });}
 }
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);
-window.addEventListener("load",upd);upd();
+window.addEventListener("scroll",req,{passive:true});
+var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){geo=null;upd()},150)});
+window.addEventListener("load",function(){geo=null;upd()});upd();
+setTimeout(function(){geo=null},3500);
 </script>
 
 <script>
@@ -1227,7 +1255,7 @@ window.addEventListener("hashchange",route);route();})();
 (function(){
 var wrap=document.getElementById("gcs"),stick=wrap&&wrap.querySelector(".stick"),rows=[document.getElementById("gr1"),document.getElementById("gr2")];
 if(!wrap||!stick||!rows[0]||!rows[1])return;
-var per=[0,0],items=[[],[]],cur=0,target=0,run=false,vh=innerHeight,vw=innerWidth,calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,rt;
+var per=[0,0],items=[[],[]],cur=0,target=0,run=false,wrapTop=0,wrapH=0,stickH=0,vh=innerHeight,vw=innerWidth,calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,rt;
 function measure(){
   vh=window.innerHeight;vw=window.innerWidth;
   rows.forEach(function(r,i){
@@ -1236,18 +1264,20 @@ function measure(){
   });
   var dist=Math.max(per[0],per[1]),novaH=stick.offsetHeight+dist;
   if(Math.abs(novaH-wrap.offsetHeight)>1)wrap.style.height=novaH+"px";
+  stickH=stick.offsetHeight;wrapH=wrap.offsetHeight;wrapTop=wrap.getBoundingClientRect().top+window.scrollY;
   clearTimeout(rt);rt=setTimeout(function(){if(window.ScrollTrigger)ScrollTrigger.refresh()},250);
   calc();
 }
 function calc(){
-  var r=wrap.getBoundingClientRect(),len=wrap.offsetHeight-stick.offsetHeight;
-  target=len>0?Math.max(0,Math.min(1,-r.top/len)):0;
+  var len=wrapH-stickH;
+  target=len>0?Math.max(0,Math.min(1,(window.scrollY-wrapTop)/len)):0;
 }
 function paint(){
   var x=[-cur*per[0],-per[1]+cur*per[1]];
   rows.forEach(function(r,i){
     r.style.transform="translate3d("+x[i].toFixed(1)+"px,0,0)";
     items[i].forEach(function(o){
+      if(o.c+x[i]<-320||o.c+x[i]>vw+320)return;
       var d=Math.min(1,Math.abs(o.c+x[i]-vw/2)/(vw*.65));
       o.el.style.transform="scale("+(1-.14*d).toFixed(3)+")";
       o.el.style.opacity=(1-.3*d).toFixed(3);
@@ -1261,7 +1291,9 @@ function tick(){
   paint();
   if(cur!==target)requestAnimationFrame(tick);else run=false;
 }
-function start(){if(!run){run=true;requestAnimationFrame(tick)}}
+function start(){if(run)return;var sy=window.scrollY;
+  if(wrapH&&(sy+vh<wrapTop-300||sy>wrapTop+wrapH+300))return;
+  run=true;requestAnimationFrame(tick)}
 window.addEventListener("scroll",start,{passive:true});
 document.addEventListener("scroll",start,{passive:true});
 window.addEventListener("touchmove",start,{passive:true});
@@ -1270,7 +1302,7 @@ window.addEventListener("load",function(){measure();start()});
 window.addEventListener("pageshow",function(){measure();start()});
 var mt;function mSoon(){clearTimeout(mt);mt=setTimeout(function(){measure();start()},120)}
 rows.forEach(function(r){[].forEach.call(r.children,function(im){if(!im.complete)im.addEventListener("load",mSoon)})});
-[300,900,2000].forEach(function(t){setTimeout(function(){measure();start()},t)});
+setTimeout(function(){measure()},3500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 measure();paint();
 })();
@@ -1305,7 +1337,7 @@ var N=FOTOS.length,M=N*2,VOLTA=360/42,DURACAO=calmo?.6:2.7;
 var ps=0,psInicio=0,aberto=true,saindo=false,armado=false,IW=200,ent=calmo?1:.15,entT=calmo?1:0,sentido=1,ultPs=NaN,ultEnt=NaN,inicioIntro=performance.now();
 var cards=[];
 for(var i=0;i<M;i++){var d=document.createElement('div');d.className='vcard';
- var im=document.createElement('img');im.src=IMG[FOTOS[i%N]];im.alt='';im.setAttribute('aria-hidden','true');
+ var im=document.createElement('img');im.src='img/intro-'+FOTOS[i%N]+'.webp';im.alt='';im.decoding='async';im.setAttribute('aria-hidden','true');
  d.appendChild(im);eixo.appendChild(d);cards.push(d)}
 function medir(){IW=Math.min(innerWidth*.40,innerHeight*.20,240);eixo.style.setProperty('--vw2',IW+'px');eixo.style.transform='translateZ('+(-IW*1.45)+'px)';ultPs=NaN}
 medir();var ultLarg=innerWidth;addEventListener('resize',function(){if(innerWidth===ultLarg)return;ultLarg=innerWidth;medir()},{passive:true});
