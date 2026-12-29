@@ -953,7 +953,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
     
   </nav>
   <div class="hc">
-    <h1 class="hh fade" style="--y:40px;--d:.15s"><span class="lg hl" role="img" aria-label="Viessence"></span><span class="sr">Clínica Spa Viessence</span></h1>
+    <h1 class="hh fade" style="--y:40px;--d:.15s"><span class="lg hl" role="img" aria-label="Viessence"></span><span class="sr">Clínica Spa Viessence — Day Spa, Massagem Sensorial e Massagens Personalizadas em Santo André, Vila Linda</span></h1>
     <p class="fade" style="--y:20px;--d:.35s">Seu momento de relaxamento começa aqui</p>
     <div class="row fade" style="--y:20px;--d:.5s">
       <a class="lnk" href="#experiencias">Conhecer massagens</a>
@@ -971,7 +971,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
   <div class="fl" style="right:3%;bottom:8%;width:clamp(110px,17vw,200px)"><img data-img="stones" srcset="img/about-stones.webp 360w, img/stones.webp 800w" sizes="(max-width:767px) 115px, 210px" alt="" width="900" height="672" loading="lazy" decoding="async"></div>
   <div class="in">
     <div class="tx">
-      <h2 class="h2 hh fade" style="--y:40px"><span class="lg ab" role="img" aria-label="Viessence"></span><span class="sr">A clínica</span></h2>
+      <h2 class="h2 hh fade" style="--y:40px"><span class="lg ab" role="img" aria-label="Viessence"></span><span class="sr">A clínica — Day Spa na Vila Linda, Santo André</span></h2>
       <p id="at"></p>
     </div>
     <div class="fade" style="--y:20px"><a class="btn wa" href="https://api.whatsapp.com/send?phone=5511954524432" data-msg="😊 Olá, Emily! Tudo bem? Vim pelo site da Viessence e gostaria de agendar uma sessão de massagem. ❤️" target="_blank" rel="noopener noreferrer">Consultar disponibilidade</a></div>
@@ -979,7 +979,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 </section>
 
 <section class="svc" id="massagens">
-  <h2 class="h2 fade" style="--y:40px">Massagens</h2>
+  <h2 class="h2 fade" style="--y:40px">Massagens<span class="sr"> Personalizadas e Massagem Sensorial em Santo André</span></h2>
   <p class="sub fade" style="--y:20px;--d:.1s">Massagem na Vila Linda, em Santo André: um universo de day spa e bem-estar conduzido por profissionais especializadas, com massagens personalizadas, drenagem linfática e experiência para casal.</p>
   <p class="q fade" style="--y:16px">O que você procura hoje?</p>
   <div class="chips" id="svf" role="group" aria-label="Filtrar massagens"></div>
@@ -987,7 +987,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 </section>
 
 <section class="exp" id="experiencias">
-  <h2 class="h2 hh fade" style="--y:40px">Experiências</h2>
+  <h2 class="h2 hh fade" style="--y:40px">Experiências<span class="sr"> de Day Spa em Santo André</span></h2>
   <div class="stack" id="stack"></div>
 </section>
 
@@ -1027,7 +1027,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
     </div>
     <div class="emt">
       <span class="ey">Conheça Emily Soares – Fundadora da Clínica VIESSENCE</span>
-      <h1 class="h2 hh">Emily <em>Soares</em></h1>
+      <h2 class="h2 hh">Emily <em>Soares</em></h2>
       <div class="rl"><span>Empresária</span><span>Mentora de empresários</span><span>Massoterapeuta integrativa e sensorial</span></div>
       <div class="st">
         <div><b>15 anos</b><span>de experiência</span></div>
@@ -1146,7 +1146,7 @@ function svDraw(){
   $("#svl").innerHTML=SV.map(function(s,i){
     var t=SVT[i];if(svCur!=="todas"&&t.indexOf(svCur)<0&&t.indexOf("*")<0)return"";
     var msg=waLink("😊 Olá, Emily! Vim pelo site da Clínica Spa Viessence e gostaria de saber mais sobre a "+s[1]+".");
-    return '<li class="sv"><button type="button" class="sh" aria-expanded="false"><span class="n">'+s[0]+'</span><span class="t">'+s[1]+'</span><span class="pl" aria-hidden="true">+</span></button><div class="sb"><div><p>'+s[2]+'</p><a class="btn o" href="'+msg+'" target="_blank" rel="noopener noreferrer">Agendar</a></div></div></li>'
+    return '<li class="sv"><button type="button" class="sh" aria-expanded="false"><span class="n">'+s[0]+'</span><h3 class="t" style="margin:0">'+s[1]+'</h3><span class="pl" aria-hidden="true">+</span></button><div class="sb"><div><p>'+s[2]+'</p><a class="btn o" href="'+msg+'" target="_blank" rel="noopener noreferrer">Agendar</a></div></div></li>'
   }).join("");
   svRf();
 }
