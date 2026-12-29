@@ -906,6 +906,10 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
   .mq .r,.gcs .gcr .r{will-change:auto}
   .about h2,.svc h2,.exp>h2,.gal h2,.dep h2,.bk h2{text-shadow:0 1px 8px rgba(0,0,0,.85)}
   .dep,.epg,.faq{content-visibility:auto;contain-intrinsic-size:auto 800px}
+  /* secao A clinica: texto revelando sem repintar sombra grande a cada frame */
+  #at{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+  .about .fl img{box-shadow:0 8px 18px rgba(0,0,0,.5)}
+  .lg.ab{--logo:url(img/logo-viessence-560.webp)}
 }
 #depoimentos .dc.pausado .dt{will-change:auto}
 </style>
@@ -955,10 +959,10 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 <section class="mq" id="mq"><div class="r" id="r1"></div><div class="r" id="r2"></div></section>
 
 <section class="about" id="sobre">
-  <div class="fl" style="left:1%;top:6%;width:clamp(110px,18vw,210px)"><img data-img="fl-candle" alt="" width="600" height="448" loading="lazy"></div>
-  <div class="fl" style="left:3%;bottom:8%;width:clamp(100px,16vw,180px)"><img data-img="oils" alt="" width="900" height="684" loading="lazy"></div>
-  <div class="fl" style="right:1%;top:6%;width:clamp(110px,18vw,210px)"><img data-img="oil-card" alt="Óleo dourado para massagem com rosa e velas" width="900" height="600" loading="lazy"></div>
-  <div class="fl" style="right:3%;bottom:8%;width:clamp(110px,17vw,200px)"><img data-img="stones" alt="" width="900" height="672" loading="lazy"></div>
+  <div class="fl" style="left:1%;top:6%;width:clamp(110px,18vw,210px)"><img data-img="fl-candle" srcset="img/about-fl-candle.webp 360w, img/fl-candle.webp 600w" sizes="(max-width:767px) 115px, 210px" alt="" width="600" height="448" loading="lazy" decoding="async"></div>
+  <div class="fl" style="left:3%;bottom:8%;width:clamp(100px,16vw,180px)"><img data-img="oils" srcset="img/about-oils.webp 360w, img/oils.webp 800w" sizes="(max-width:767px) 115px, 210px" alt="" width="900" height="684" loading="lazy" decoding="async"></div>
+  <div class="fl" style="right:1%;top:6%;width:clamp(110px,18vw,210px)"><img data-img="oil-card" srcset="img/about-oil-card.webp 360w, img/oil-card.webp 760w" sizes="(max-width:767px) 115px, 210px" alt="Óleo dourado para massagem com rosa e velas" width="900" height="600" loading="lazy" decoding="async"></div>
+  <div class="fl" style="right:3%;bottom:8%;width:clamp(110px,17vw,200px)"><img data-img="stones" srcset="img/about-stones.webp 360w, img/stones.webp 800w" sizes="(max-width:767px) 115px, 210px" alt="" width="900" height="672" loading="lazy" decoding="async"></div>
   <div class="in">
     <div class="tx">
       <h2 class="h2 hh fade" style="--y:40px"><span class="lg ab" role="img" aria-label="Viessence"></span><span class="sr">A clínica</span></h2>
@@ -1202,20 +1206,22 @@ document.querySelectorAll(".fade").forEach(function(el){io.observe(el)});
 // scroll effects
 var mq=$("#mq"),r1=$("#r1"),r2=$("#r2"),tick=false;
 function clamp(x){return Math.max(0,Math.min(1,x))}
-var lastP=-1,lastSp=-1,geo=null;
+var lastP=-1,lastSp=-1,geo=null,lastO=[];
 function medirGeo(){var sy=window.scrollY,b=at.getBoundingClientRect(),sb=stack.getBoundingClientRect();
   geo={mqTop:mq.offsetTop,mqH:mq.offsetHeight,atTop:b.top+sy,atH:b.height,stTop:sb.top+sy,stH:sb.height}}
 function upd(){
   tick=false;var vh=window.innerHeight,sy=window.scrollY;
   if(!geo)medirGeo();
-  if(sy+vh>geo.mqTop-100&&sy<geo.mqTop+geo.mqH+100){
+  if(sy+vh>geo.mqTop&&sy<geo.mqTop+geo.mqH){
     var off=(sy-geo.mqTop+vh)*0.3-200;
     r1.style.transform="translate3d("+off+"px,0,0)";r2.style.transform="translate3d("+(-off)+"px,0,0)";}
   // animated text
   var top=geo.atTop,h=geo.atH;
   var start=top-vh*0.8,end=top+h-vh*0.2,p=clamp((sy-start)/(end-start));
-  if(p!==lastP&&(p>0&&p<1||lastP>0&&lastP<1)){lastP=p;
-    for(var i=0;i<chars.length;i++){var o=clamp((p-i/total)/(1/total));chars[i].style.opacity=0.2+0.8*o}}
+  if(p!==lastP&&(p>0&&p<1||lastP>0&&lastP<1)&&Math.abs(p-lastP)>=0.25/total||(p===0||p===1)&&lastP>0&&lastP<1){
+    var a=lastP<0?0:lastP,lo=Math.max(0,Math.floor(Math.min(a,p)*total)-1),hi=Math.min(chars.length-1,Math.ceil(Math.max(a,p)*total)+1);
+    for(var i=lo;i<=hi;i++){var o=Math.round((0.2+0.8*clamp((p-i/total)/(1/total)))*50)/50;if(lastO[i]!==o){lastO[i]=o;chars[i].style.opacity=o}}
+    lastP=p}
   // stack cards
   var st=geo.stTop,sp=clamp((sy-st)/(geo.stH-vh)),n=cards.length;
   if(sp!==lastSp&&(sp>0&&sp<1||lastSp>0&&lastSp<1)){lastSp=sp;
