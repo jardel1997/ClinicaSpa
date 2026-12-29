@@ -718,7 +718,7 @@ html,*,*::before,*::after{scroll-behavior:auto!important;transition:none!importa
 .vcard{position:absolute;width:var(--vw2);height:calc(var(--vw2)*1.4);left:calc(var(--vw2)/-2);top:calc(var(--vw2)*-.7);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55);will-change:transform,opacity;background:#1a1a1a}
 .vcard:after{content:"";position:absolute;inset:0;background:#050505;opacity:var(--vsh,0);pointer-events:none}
 .vcard img{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-#vintro .vtitle{position:relative;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.6rem,12vw,5.6rem);line-height:1;padding:calc(30px + env(safe-area-inset-top,0px)) 16px 0;color:#F3DFA8;text-shadow:0 2px 20px rgba(0,0,0,.8);pointer-events:none}
+#vintro .vlogo{position:relative;width:clamp(170px,40vw,320px);margin:calc(18px + env(safe-area-inset-top,0px)) auto 0;pointer-events:none}
 #vintro .vsub{position:relative;text-align:center;margin-top:.55rem;font-size:.72rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:#D7E2EA;text-shadow:0 1px 12px rgba(0,0,0,.8);pointer-events:none}
 </style>
 
@@ -838,7 +838,7 @@ footer{background:rgba(15,12,10,.72);border-top-color:var(--ln);color:#F5F0E8}
 <body>
 <div id="vintro" role="dialog" aria-modal="true" tabindex="0" aria-label="Abertura do site da Clínica Spa Viessence. O cacho de fotos gira 360 graus sozinho e entra no site; pressione Enter para entrar antes.">
 <div id="vpalco" aria-hidden="true"><div id="veixo"></div></div>
-<p class="vtitle">Viessence</p>
+<div class="lg vlogo" role="img" aria-label="Viessence"></div>
 <p class="vsub">calma, presença e tempo</p>
 </div>
 
