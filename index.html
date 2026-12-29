@@ -745,6 +745,13 @@ html,*,*::before,*::after{scroll-behavior:auto!important;transition:none!importa
   .hero .hc .lg.hl{left:auto!important;margin-inline:auto}
 }
 </style>
+<style id="mq-escuro">
+/* faixa de fotos apos a primeira tela: fundo escuro com a mesma foto
+   da Emily de vermelho (pedido da cliente), sem fundo branco nem outra modelo */
+#mq{position:relative;background-color:#0D0A09;color:#F5F0E8;
+  background-size:cover,auto 100%;background-position:center,right top;background-repeat:no-repeat}
+#mq img{box-shadow:0 18px 44px rgba(0,0,0,.55);border:1px solid rgba(217,181,115,.28)}
+</style>
 </head>
 <body>
 <div id="vintro" role="dialog" aria-modal="true" tabindex="0" aria-label="Abertura do site da Clínica Spa Viessence. O cacho de fotos gira 360 graus sozinho e entra no site; pressione Enter para entrar antes.">
@@ -1031,6 +1038,7 @@ var SO=[["Instagram",CL.ig,P.ig,"#E1306C","radial-gradient(circle at 30% 107%,#F
 $("#so").innerHTML=SO.map(function(s){return '<a href="'+(s[1]||"#")+'" target="_blank" rel="noopener noreferrer" aria-label="'+s[0]+'"><i style="background:'+s[4]+'"></i>'+(s[0]=="Instagram"?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.25" fill="#fff"/></svg>':'<svg viewBox="0 0 24 24" style="color:'+s[3]+'" aria-hidden="true"><path d="'+s[2]+'"/></svg>')+'</a>'}).join("");
 
 // images
+if(IMG["emily-vermelha-escuro"])document.getElementById("mq").style.backgroundImage="linear-gradient(90deg,rgba(10,8,7,.96),rgba(10,8,7,.55) 45%,rgba(10,8,7,.22) 75%,rgba(10,8,7,.5)),url("+IMG["emily-vermelha-escuro"]+")";
 document.querySelectorAll("img[data-img]").forEach(function(i){i.decoding="async";i.src=IMG[i.dataset.img]});
 
 // fade-in
