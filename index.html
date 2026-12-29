@@ -849,6 +849,40 @@ body{overflow-x:clip}
 }
 #depoimentos .dc.pausado .dt{animation-play-state:paused!important}
 </style>
+<style id="refino-uiux">
+/* Refinamentos UI UX Pro Max: toque, foco, contraste e respiro,
+   adaptados a identidade escura/dourada aprovada */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+a,button,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box}
+.mb,.epb{min-height:48px;box-sizing:border-box}
+.mbs{right:calc(16px + env(safe-area-inset-right,0px))}
+.chips{gap:.65rem}
+.chips button{min-height:48px;padding:.65rem 1.15rem}
+.hc .row .lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 .35rem;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.mn a.l{display:flex;align-items:center;min-height:48px;padding:.15rem .5rem}
+.mn{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+.faql summary{min-height:48px;box-sizing:border-box}
+.faql details.more>summary{min-height:48px;align-items:center}
+.sh{min-height:56px}
+.so{gap:1rem}
+.so a{min-width:48px;min-height:48px}
+input,select,textarea{min-height:52px}
+.btn:active,.chips button:active,.mb:active,.epb:active,.so a:active,.mn a.l:active{transform:scale(.97)}
+.faql summary:active,.sh:active{opacity:.82}
+:focus-visible{outline:3px solid #F3DFA8;outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F3DFA8;outline-offset:2px;border-color:#F3DFA8}
+.hc p{text-shadow:0 2px 16px rgba(0,0,0,.92),0 1px 4px rgba(0,0,0,.9)}
+.ch small{opacity:.82}
+.svc .sh .n{opacity:.78}
+input::placeholder,textarea::placeholder{color:rgba(245,240,232,.68)}
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.chips button,.mb,.epb,.so a,.mn a.l,.gg img,.dsh{transition:none}
+  .btn:hover,.btn:active,.chips button:active,.mb:active,.epb:active,.so a:hover,.so a:active,.mn a.l:active,.gg img:hover{transform:none}
+}
+</style>
 </head>
 <body>
 <div id="vintro" role="dialog" aria-modal="true" tabindex="0" aria-label="Abertura do site da Clínica Spa Viessence. O cacho de fotos gira 360 graus sozinho e entra no site; pressione Enter para entrar antes.">
